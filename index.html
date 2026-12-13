@@ -129,6 +129,29 @@
   a{text-decoration:none; color:teal; font-weight:bold; padding:2px; }
   .counter { display: flex; align-items: center; gap: .5rem; }
   footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+
+    
+    /* Practices cards and buttons */
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+  .demo-card { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 1.5rem; background: var(--soft); }
+  .demo-head h3 { margin: .35rem 0 .2rem; font-size: 1.3rem; }
+  .demo-num { display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--banner-ink); background: var(--accent); border-radius: 999px; padding: .1rem .7rem; }
+  .demo-by { margin: 0 0 .9rem; color: var(--muted); font-size: .95rem; }
+  .paper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .8rem 1rem; margin-top: .7rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  .paper-name { font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .btn { display: inline-block; text-decoration: none; font-size: .9rem; font-weight: 500; padding: .4rem .95rem; border-radius: 6px; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; transition: background .15s, color .15s, transform .15s; }
+  .btn:hover { background: var(--accent); color: var(--banner-ink); transform: translateY(-1px); }
+  .btn-alt { border-color: var(--line); color: var(--ink); }
+  .btn-alt:hover { border-color: var(--accent); }
+  .btn-solid { background: var(--accent); color: var(--banner-ink); white-space: nowrap; }
+  .btn-solid:hover { filter: brightness(1.1); }
+  .sub-head { margin-top: 2.5rem; }
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+  .app-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 1px dashed var(--accent); border-radius: 10px; }
+  .app-card strong { display: block; }
+  .app-card span { color: var(--muted); font-size: .9rem; }
+  
 </style>
 </head>
 <body>
@@ -212,22 +235,82 @@
       </div>
     </section>
 
-    <!-- ============================ PRACTICES ============================ -->
-    <section class="page prose" id="practices" hidden>
+        <!-- ============================ PRACTICES ============================ -->
+    <section class="page" id="practices" hidden>
       <h2>Practices</h2>
-      <p>The tutorial includes two hands-on demo sessions of 25 minutes each, one per part.</p>
+      <p class="lead-note">The tutorial includes two hands-on demo sessions of 25 minutes each, one per part.</p>
 
-      <h3>Demo 1: Deep graph models in multimedia</h3>
-      <p>Presented by Abhimanyu Sahu. Demonstrates execution of the deep graph models for egocentric action recognition and anticipation covered in sessions IB and IC.</p>
-      <!-- ✏️ EDIT: replace # with real links, or delete links you don't need -->
-      <p><a href="https://github.com/pawanesh-mnnit/EgoHANG">Code (EgoHANG)</a> · <a href="https://pawanesh-mnnit.github.io/egohang_icpr/">EgoHAnG Webpage</a> · <a href="https://github.com/pawaneshmnnit/tutorial/tree/main/deft_dpt">Code (DEFT-DPT)</a> · <a href="https://pawanesh-mnnit.github.io/deft-dpt/">DEFT-DPT Webpage</a></p>
+      <div class="demo-grid">
 
-      <h3>Demo 2: Deep graph models in biomedical image analysis</h3>
-      <p>Presented by Arijit De. Demonstrates execution of the deep graph models for MRI and microscopy segmentation covered in sessions IIA and IIB.</p>
-      <p><a href="#">Code</a> · <a href="#">Notebook</a> · <a href="#">Slides</a></p>
+        <!-- ===== Demo 1 ===== -->
+        <article class="demo-card">
+          <div class="demo-head">
+            <span class="demo-num">Demo 1</span>
+            <h3>Deep graph models in multimedia</h3>
+            <p class="demo-by">Presented by Abhimanyu Sahu</p>
+          </div>
+          <p>Demonstrates execution of the deep graph models for egocentric action recognition and anticipation covered in sessions IB and IC.</p>
 
-      <h3>Setup</h3>
-      <p>[Add software requirements, datasets, or installation steps for attendees here.]</p>
+          <div class="paper">
+            <span class="paper-name">EgoHAnG</span>
+            <span class="btns">
+              <a class="btn" href="https://github.com/pawanesh-mnnit/EgoHANG" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+              <a class="btn btn-alt" href="https://pawanesh-mnnit.github.io/egohang_icpr/" target="_blank" rel="noopener">&#127760; Webpage</a>
+            </span>
+          </div>
+          <div class="paper">
+            <span class="paper-name">DEFT-DPT</span>
+            <span class="btns">
+              <a class="btn" href="https://github.com/pawaneshmnnit/tutorial/tree/main/deft_dpt" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+              <a class="btn btn-alt" href="https://pawanesh-mnnit.github.io/deft-dpt/" target="_blank" rel="noopener">&#127760; Webpage</a>
+            </span>
+          </div>
+        </article>
+
+        <!-- ===== Demo 2 ===== -->
+        <article class="demo-card">
+          <div class="demo-head">
+            <span class="demo-num">Demo 2</span>
+            <h3>Deep graph models in biomedical image analysis</h3>
+            <p class="demo-by">Presented by Arijit De</p>
+          </div>
+          <p>Demonstrates execution of the deep graph models for MRI and microscopy segmentation covered in sessions IIA and IIB.</p>
+
+          <div class="paper">
+            <span class="paper-name">DeepGraphCut</span>
+            <span class="btns">
+              <a class="btn" href="https://github.com/arijitde92/DeepGraphCut" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+              <a class="btn btn-alt" href="https://deepgraphcut.tiiny.site/" target="_blank" rel="noopener">&#127760; Webpage</a>
+            </span>
+          </div>
+          <div class="paper">
+            <span class="paper-name">SMDGC</span>
+            <span class="btns">
+              <a class="btn" href="https://github.com/arijitde92/SMDGC" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+              <a class="btn btn-alt" href="https://smdgc.tiiny.site/" target="_blank" rel="noopener">&#127760; Webpage</a>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-head">Download the apps</h3>
+      <p class="lead-note">Instructions to download and run the app for each paper: download the .zip, unzip it, and run the .exe file.</p>
+      <div class="app-grid">
+        <div class="app-card">
+          <div>
+            <strong>DeepGraphCut App</strong>
+            <span>Download .zip, unzip and run the .exe file</span>
+          </div>
+          <a class="btn btn-solid" href="https://drive.google.com/file/d/1t-N5QJHotN8ErMumyIr3sLZmjuWVLP2M/view?usp=drive_link" target="_blank" rel="noopener">&#11015; Download</a>
+        </div>
+        <div class="app-card">
+          <div>
+            <strong>SMDGC App</strong>
+            <span>Download .zip, unzip and run the .exe file</span>
+          </div>
+          <a class="btn btn-solid" href="https://drive.google.com/file/d/129re-vPsOF2RD4HvzRpgwj45O8VWGwMV/view?usp=sharing" target="_blank" rel="noopener">&#11015; Download</a>
+        </div>
+      </div>
     </section>
 
     <!-- ============================ ORGANIZERS ============================ -->
